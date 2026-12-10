@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caliventas - Venta de Boletas para Conciertos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">CALIVENTAS</span>
+      <div>
+        <h1>Caliventas</h1>
+        <p>Gestión de conciertos y boletería</p>
+      </div>
+    </div>
+    <div id="cupo-global" class="cupo-pill">Disponibles: 2000 / 2000 boletas</div>
+  </header>
+
+  <section id="login-view" class="card auth-card">
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" data-auth="login">Iniciar sesión</button>
+      <button type="button" class="auth-tab" data-auth="register">Crear cuenta</button>
+      <button type="button" class="auth-tab" data-auth="recover">Recuperar contraseña</button>
+    </div>
+
+    
+    <form id="login-form" class="auth-panel">
+      <h2>Bienvenido a Caliventas</h2>
+      <p class="subtitle">Ingresa tus datos para acceder al panel.</p>
+
+      <label for="usuario">Usuario</label>
+      <input type="text" id="usuario" autocomplete="off" required />
+
+      <label for="contraseña">Contraseña</label>
+      <input type="password" id="contraseña" autocomplete="off" required />
+
+      <button type="submit" class="btn-primary">Ingresar</button>
+      <p id="login-mensaje" class="mensaje"></p>
+    </form>
+
+    <form id="register-form" class="auth-panel hidden">
+      <h2>Crear cuenta</h2>
+      <p class="subtitle">Registra un nuevo usuario para operar en Caliventas.</p>
+
+      <label for="reg-usuario">Nuevo usuario</label>
+      <input type="text" id="reg-usuario" autocomplete="off" required />
+
+      <label for="reg-password">Nueva contraseña</label>
+      <input type="password" id="reg-password" autocomplete="off" required />
+
+      <button type="submit" class="btn-accent">Crear cuenta</button>
+      <p id="register-mensaje" class="mensaje"></p>
+    </form>
+
+    <form id="recover-form" class="auth-panel hidden">
+      <h2>Recuperar contraseña</h2>
+      <p class="subtitle">Indica el usuario y asigna una nueva contraseña.</p>
+
+      <label for="rec-usuario">Usuario</label>
+      <input type="text" id="rec-usuario" autocomplete="off" required />
+
+      <label for="rec-nueva-password">Nueva contraseña</label>
+      <input type="password" id="rec-nueva-password" autocomplete="off" required />
+
+      <button type="submit" class="btn-secondary">Actualizar contraseña</button>
+      <p id="recover-mensaje" class="mensaje"></p>
+    </form>
+  </section>
+
+  <section id="app-view" class="hidden">
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="eventos">Eventos</button>
+      <button class="tab-btn" data-tab="compra">Compra</button>
+      <button class="tab-btn btn-logout" data-tab="cerrar">Cerrar sesión</button>
+    </nav>
+
+    <div id="tab-eventos" class="tab-content card">
+      <div class="section-header">
+        <h2>Próximos Conciertos</h2>
+        <span class="tag">Caliventas Live</span>
+      </div>
+
+      <div class="carousel">
+        <div class="img-frame">
+          <img id="carousel-img" src="" alt="Concierto" />
+          <span id="carousel-genero" class="img-tag"></span>
+        </div>
+        <h3 id="carousel-titulo"></h3>
+        <p id="carousel-fecha"></p>
+        <div class="carousel-controls">
+          <button type="button" id="prev-btn" class="btn-secondary">Anterior</button>
+          <button type="button" id="next-btn" class="btn-primary">Siguiente</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-compra" class="tab-content card hidden">
+      <div class="section-header">
+        <h2>Formulario de Compra</h2>
+        <span id="cupo-compra" class="tag tag-purple">Restantes: 2000 boletas</span>
+      </div>
+
+      <form id="compra-form">
+        <label for="nombre">Primer nombre</label>
+        <input type="text" id="nombre" required />
+
+        <label for="apellido">Primer apellido</label>
+        <input type="text" id="apellido" required />
+
+        <label for="cedula">Cédula</label>
+        <input type="text" id="cedula" required />
+
+        <label for="evento">Evento</label>
+        <select id="evento"></select>
+
+        <label for="cantidad">Cantidad de boletas (máx. 3 por cédula)</label>
+        <input type="number" id="cantidad" min="1" max="3" value="1" required />
+
+        <button type="submit" class="btn-primary">Registrar datos</button>
+      </form>
+
+      <div id="pago-box" class="pago-box hidden">
+        <h3>Seleccionar medio de pago</h3>
+        <select id="medio-pago">
+          <option value="Tarjeta débito">Tarjeta débito</option>
+          <option value="Tarjeta crédito">Tarjeta crédito</option>
+          <option value="Punto de venta físico">Punto de venta físico</option>
+        </select>
+        <button type="button" id="confirmar-compra-btn" class="btn-accent">
+          Confirmar y enviar al área
+        </button>
+      </div>
+
+      <div id="confirmacion-box" class="confirmacion-box hidden">
+        <h3>¡Compra enviada al área correspondiente!</h3>
+        <p id="resumen-compra"></p>
+        <div class="carousel-controls">
+          <button type="button" id="nueva-compra-btn" class="btn-primary">Hacer otra compra</button>
+          <button type="button" id="ir-eventos-btn" class="btn-secondary">Ir a Eventos</button>
+        </div>
+      </div>
+
+      <p id="compra-mensaje" class="mensaje"></p>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
